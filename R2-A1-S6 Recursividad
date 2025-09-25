@@ -1,0 +1,42 @@
+import sys
+
+def hanoi(n, origen, destino, auxiliar, paso=1):
+    """
+    Resuelve recursivamente el problema de las Torres de Hanoi.
+    n: número de discos
+    origen: torre de origen
+    destino: torre de destino
+    auxiliar: torre auxiliar
+    paso: contador de movimientos
+    Retorna el número del siguiente paso
+    """
+    if n == 1:
+        print(f"Paso {paso}: mover disco desde {origen} hacia {destino}")
+        return paso + 1
+    else:
+        # Mover n-1 discos al auxiliar
+        paso = hanoi(n - 1, origen, auxiliar, destino, paso)
+        # Mover disco restante al destino
+        print(f"Paso {paso}: mover disco desde {origen} hacia {destino}")
+        paso += 1
+        # Mover los n-1 discos desde auxiliar al destino
+        paso = hanoi(n - 1, auxiliar, destino, origen, paso)
+        return paso
+
+if __name__ == "__main__":
+    # Si el usuario pasa N como argumento, lo usamos, si no, pedimos por input
+    if len(sys.argv) > 1:
+        try:
+            N = int(sys.argv[1])
+        except ValueError:
+            print("El argumento debe ser un número entero positivo.")
+            sys.exit(1)
+    else:
+        N = int(input("Ingrese el número de discos: "))
+
+    if N <= 0:
+        print("El número de discos debe ser un entero positivo.")
+        sys.exit(1)
+
+    print(f"\nResolviendo Torres de Hanoi para {N} discos:\n")
+    hanoi(N, "A", "C", "B")
